@@ -41,7 +41,7 @@ p, label, [data-testid="stMarkdownContainer"] {color:#294438;}
 .brand-sub{font-size:11px;color:#607267;font-weight:500;letter-spacing:.02em;margin-top:-1px;}
 .navrule{border-bottom:1px solid #d9e2d5;margin:0 0 19px;}
 .hero{min-height:352px;overflow:hidden;border-radius:24px;background-color:#153d2e;background-size:cover;background-position:center 72%;display:flex;align-items:center;padding:49px 48px;color:white;box-shadow:0 15px 32px rgba(21,61,46,.10);}
-.hero .hero-inner{max-width:590px;}
+.hero .hero-inner{max-width:700px;}
 .hero h1{color:#fff!important;font-size:clamp(34px,4vw,56px);line-height:1.07;margin:12px 0 18px;letter-spacing:-2px;}
 .hero p{color:#e7f1e2!important;font-size:18px;max-width:455px;line-height:1.55;margin:0;}
 .hero-kicker{color:#d5f0b4;font-size:12px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;}
@@ -98,6 +98,7 @@ html,body {font-size:18px;}
 .st-key-main_nav [role=radiogroup]{gap:4px;background:white;border:1px solid #dce6da;padding:5px;border-radius:999px;justify-content:flex-end;flex-wrap:wrap;}
 .st-key-main_nav [role=radiogroup] label{margin:0;padding:8px 15px;border-radius:999px;transition:background .2s,color .2s,box-shadow .2s;cursor:pointer;}
 .st-key-main_nav [role=radiogroup] label > div:first-child {margin:0;width:0;opacity:0;overflow:hidden;}
+.st-key-main_nav label[data-testid="stRadioOption"] > div:first-of-type > div:first-of-type {display:none!important;}
 .st-key-main_nav [role=radiogroup] label:has(input:checked){background:#e0eedf;color:#185b42;}
 .st-key-main_nav [role=radiogroup] label:hover{background:#ebf2e9;color:#185b42;}
 .st-key-main_nav [role=radiogroup] label p{margin:0;color:inherit!important;font-weight:650;}
@@ -119,8 +120,8 @@ html,body {font-size:18px;}
 .small-footer{font-size:14px;}
 [data-testid="stPlotlyChart"]{background:#fff;border:1px solid #dfe7dc;border-radius:16px;padding:10px 14px;box-shadow:0 4px 15px #193d2c08;}
 [data-testid="stDataFrame"]{border-radius:12px;overflow:hidden;}
-.stat,.forecastcard,[data-testid="stVerticalBlockBorderWrapper"],[data-testid="stPlotlyChart"] {transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background-color .22s ease;}
-.stat:hover,.forecastcard:hover,[data-testid="stVerticalBlockBorderWrapper"]:hover,[data-testid="stPlotlyChart"]:hover {transform:translateY(-3px);border-color:#b8d1ba;box-shadow:0 10px 22px rgba(24,91,66,.10);}
+.stat,.forecastcard,[data-testid="stVerticalBlockBorderWrapper"] {transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background-color .22s ease;}
+.stat:hover,.forecastcard:hover,[data-testid="stVerticalBlockBorderWrapper"]:hover {transform:translateY(-3px);border-color:#b8d1ba;box-shadow:0 10px 22px rgba(24,91,66,.10);}
 .stat:hover,[data-testid="stVerticalBlockBorderWrapper"]:hover {background-color:#fbfdf9;}
 .forecastcard:not(.lead):hover {background-color:#fbfdf9;}
 .forecastcard {margin-bottom:14px;}
@@ -135,7 +136,7 @@ html,body {font-size:18px;}
   .hero{min-height:300px;padding:28px 23px}.hero h1{font-size:36px}.hero p{font-size:15px}
   .page-banner{padding:17px 19px}.page-banner h1{font-size:28px}.stat-value{font-size:23px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.stat:hover,.forecastcard:hover,[data-testid="stVerticalBlockBorderWrapper"]:hover,[data-testid="stPlotlyChart"]:hover{transform:none!important;}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.stat:hover,.forecastcard:hover,[data-testid="stVerticalBlockBorderWrapper"]:hover{transform:none!important;}}
 </style>
 """,unsafe_allow_html=True)
 

@@ -31,7 +31,9 @@ html, body {height:100%;overflow:hidden!important;}
 [data-testid="stMain"] {box-sizing:border-box;height:100vh!important;min-height:0!important;overflow-y:scroll!important;overflow-x:hidden!important;scrollbar-gutter:stable;scrollbar-color:#9caf9e #edf2eb;}
 [data-testid="stAppViewContainer"] .main .block-container, .block-container {box-sizing:border-box;max-width:none!important;width:100%!important;margin-left:auto!important;margin-right:auto!important;padding:6.5rem clamp(1.2rem,3vw,3.5rem) 2rem!important;}
 [data-testid="stMainBlockContainer"] {height:auto!important;overflow:visible!important;}
-[data-testid="stHeader"] {background:transparent;}
+[data-testid="stHeader"] {background:transparent;z-index:900!important;pointer-events:none!important;}
+[data-testid="stToolbar"] {z-index:900!important;pointer-events:none!important;}
+[data-testid="stMainMenuButton"] {position:relative!important;z-index:1100!important;pointer-events:auto!important;}
 footer {visibility:hidden;}
 h1,h2,h3 {font-family:'Manrope',sans-serif !important;letter-spacing:-.045em;color:#153d2e;}
 h1 {font-weight:800!important;}
@@ -87,11 +89,13 @@ html,body {font-size:18px;}
 .brand{font-size:28px;letter-spacing:-1.2px;line-height:1.2;}
 .brand-sub{font-size:14px;letter-spacing:0;line-height:1.5;}
 .brand-icon{width:48px;height:48px;}
-.st-key-brand_home button {width:auto!important;min-height:48px;padding:2px 0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#153d2e!important;box-shadow:none!important;justify-content:flex-start!important;}
+.st-key-brand_home button {position:relative!important;display:flex!important;align-items:center!important;text-align:left!important;width:280px!important;max-width:100%!important;height:76px!important;min-height:76px!important;padding:0 0 20px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#153d2e!important;box-shadow:none!important;justify-content:flex-start!important;}
 .st-key-brand_home button:hover {background:transparent!important;color:#185b42!important;}
-.st-key-brand_home button p {font-family:'Manrope',sans-serif!important;font-size:28px!important;font-weight:800!important;letter-spacing:-1.2px;line-height:1.2;color:inherit!important;}
+.st-key-brand_home button::before {content:"🌱";position:absolute;left:0;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#174d37;color:#e1efc8;font-size:24px;}
+.st-key-brand_home button::after {content:"Vegetable price forecasting";position:absolute;left:60px;bottom:5px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;letter-spacing:0;color:#607267;white-space:nowrap;}
+.st-key-brand_home button [data-testid="stMarkdownContainer"] {width:100%;}
+.st-key-brand_home button p {margin:0!important;padding-left:60px;font-family:'Manrope',sans-serif!important;font-size:28px!important;font-weight:800!important;letter-spacing:-1.2px;line-height:1.2;color:inherit!important;}
 .st-key-brand_home button:focus-visible {outline:3px solid #bb7934!important;outline-offset:4px;}
-.brand-sub-home {font-size:14px;color:#607267;font-weight:500;line-height:1.5;margin-top:-5px;margin-left:56px;}
 .navrule{margin:8px 0 20px;}
 .st-key-app_header {position:fixed;top:0;left:0;right:0;z-index:1000;box-sizing:border-box;width:100%;min-height:88px;margin:0;padding:.65rem clamp(1.2rem,3vw,3.5rem);background:rgba(247,249,245,.97);backdrop-filter:blur(10px);box-shadow:0 5px 18px rgba(21,61,46,.09);}
 .st-key-app_header [data-testid="stHorizontalBlock"] {align-items:center;min-height:68px;}
@@ -489,8 +493,7 @@ def show_about():
 with st.container(key="app_header"):
     brand,menu=st.columns([1,2.5],vertical_alignment="center")
     with brand:
-        st.button("🌱 AgriSense LK",key="brand_home",on_click=nav_to,args=("Home",),help="Go to the AgriSense LK homepage")
-        st.markdown('<div class="brand-sub-home">Vegetable price forecasting</div>',unsafe_allow_html=True)
+        st.button("AgriSense LK",key="brand_home",on_click=nav_to,args=("Home",),help="AgriSense LK home · Vegetable price forecasting")
     with menu:
         if "page" not in st.session_state: st.session_state.page="Home"
         with st.container(key="main_nav"):

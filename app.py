@@ -33,6 +33,7 @@ html, body {height:100%;overflow:hidden!important;}
 [data-testid="stMainBlockContainer"] {height:auto!important;overflow:visible!important;}
 [data-testid="stHeader"] {background:transparent;}
 #MainMenu, footer {visibility:hidden;}
+[data-testid="stToolbar"], [data-testid="stStatusWidget"] {display:none!important;visibility:hidden!important;}
 h1,h2,h3 {font-family:'Manrope',sans-serif !important;letter-spacing:-.045em;color:#153d2e;}
 h1 {font-weight:800!important;}
 p, label, [data-testid="stMarkdownContainer"] {color:#294438;}

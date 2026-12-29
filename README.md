@@ -31,7 +31,7 @@ Create your own GitHub repository and upload the whole contents of this folder, 
 * DCS collects Colombo District average retail prices. Coverage of contributing markets changed in February 2023. The app uses four DCS reporting periods per month, not the ISO week calendar. The data are nominal LKR/kg, not current market quotes.
 * Actual latest official data in the supplied file end at W3 Dec 2026. The default forecast is relative to that period; it is not a live forecast tied to the system date. Missing data are not imputed at inference. User-entered prices are scenarios and should be from the same location/unit.
 * The forecast horizon can be up to four reporting periods. Predictions do not guarantee actual retail prices; longer periods are less reliable. No confidence interval is displayed because one has not been calibrated.
-* Source image: "Carrot Plantation.jpg" by Mhmshabeer, Wikimedia Commons, https://commons.wikimedia.org/wiki/File:Carrot_Plantation.jpg, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. The included original photo is displayed using a CSS gradient overlay; retain attribution.
+* Hero image: AI-generated image supplied by the project owner (`assets/hero.png`).
 
 ## Testing
 ```bash
@@ -46,6 +46,6 @@ The tests load the supplied model and compare all vegetable forecasts, check fea
 * `DCS_Vegetable_Prices_2017_2026.csv` — prepared data
 * `model_comparison.csv`, `forecast_evaluation.csv`, `hyperparameter_tuning.csv` — student's reported training/evaluation outcomes, retained for the academic report; not displayed on the consumer UI
 * `test_app.py` — smoke tests
-* `assets/farm.jpg` — credited photo
+* `assets/hero.png` — AI-generated hero image supplied by the project owner
 
 * `pdf_reports.py` — branded PDF export with chart and selected data.

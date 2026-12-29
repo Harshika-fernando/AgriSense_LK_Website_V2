@@ -29,11 +29,10 @@ html, body {height:100%;overflow:hidden!important;}
 .stApp {background:#f6f7f0;color:#20392c;}
 [data-testid="stAppViewContainer"] {height:100vh!important;min-height:100vh;overflow:hidden!important;}
 [data-testid="stMain"] {box-sizing:border-box;height:100vh!important;min-height:0!important;overflow-y:scroll!important;overflow-x:hidden!important;scrollbar-gutter:stable;scrollbar-color:#9caf9e #edf2eb;}
-[data-testid="stAppViewContainer"] .main .block-container, .block-container {box-sizing:border-box;max-width:1520px!important;width:100%!important;margin-left:auto!important;margin-right:auto!important;padding:2rem clamp(1.2rem,3vw,3.5rem) 2rem!important;}
+[data-testid="stAppViewContainer"] .main .block-container, .block-container {box-sizing:border-box;max-width:none!important;width:100%!important;margin-left:auto!important;margin-right:auto!important;padding:6.5rem clamp(1.2rem,3vw,3.5rem) 2rem!important;}
 [data-testid="stMainBlockContainer"] {height:auto!important;overflow:visible!important;}
 [data-testid="stHeader"] {background:transparent;}
-#MainMenu, footer {visibility:hidden;}
-[data-testid="stToolbar"], [data-testid="stStatusWidget"] {display:none!important;visibility:hidden!important;}
+footer {visibility:hidden;}
 h1,h2,h3 {font-family:'Manrope',sans-serif !important;letter-spacing:-.045em;color:#153d2e;}
 h1 {font-weight:800!important;}
 p, label, [data-testid="stMarkdownContainer"] {color:#294438;}
@@ -94,16 +93,21 @@ html,body {font-size:18px;}
 .st-key-brand_home button:focus-visible {outline:3px solid #bb7934!important;outline-offset:4px;}
 .brand-sub-home {font-size:14px;color:#607267;font-weight:500;line-height:1.5;margin-top:-5px;margin-left:56px;}
 .navrule{margin:8px 0 20px;}
-.st-key-main_nav [role=radiogroup]{gap:8px;background:white;border:1px solid #dce6da;padding:6px;border-radius:14px;justify-content:flex-end;}
-.st-key-main_nav [role=radiogroup] label{margin:0;padding:9px 13px;border-radius:9px;transition:background .15s;}
+.st-key-app_header {position:fixed;top:0;left:0;right:0;z-index:1000;box-sizing:border-box;width:100%;min-height:88px;margin:0;padding:.65rem clamp(1.2rem,3vw,3.5rem);background:rgba(247,249,245,.97);backdrop-filter:blur(10px);box-shadow:0 5px 18px rgba(21,61,46,.09);}
+.st-key-app_header [data-testid="stHorizontalBlock"] {align-items:center;min-height:68px;}
+.st-key-main_nav [role=radiogroup]{gap:4px;background:white;border:1px solid #dce6da;padding:5px;border-radius:999px;justify-content:flex-end;flex-wrap:wrap;}
+.st-key-main_nav [role=radiogroup] label{margin:0;padding:8px 15px;border-radius:999px;transition:background .2s,color .2s,box-shadow .2s;cursor:pointer;}
+.st-key-main_nav [role=radiogroup] label > div:first-child {margin:0;width:0;opacity:0;overflow:hidden;}
 .st-key-main_nav [role=radiogroup] label:has(input:checked){background:#e0eedf;color:#185b42;}
-.st-key-main_nav [role=radiogroup] label:hover{background:#ebf2e9;}
+.st-key-main_nav [role=radiogroup] label:hover{background:#ebf2e9;color:#185b42;}
+.st-key-main_nav [role=radiogroup] label p{margin:0;color:inherit!important;font-weight:650;}
+.st-key-main_nav [role=radiogroup] label:has(input:focus-visible){outline:3px solid #bb7934;outline-offset:2px;}
 .hero{min-height:380px;padding:48px 55px;background-position:center 72%;}
 .hero-actions-gap {height:18px;}
 .hero p{font-size:20px;}
-.page-banner{background:linear-gradient(118deg,#143c2e,#2b7652);color:#fff;padding:30px 34px;border-radius:20px;box-shadow:0 8px 22px #183a2612;}
-.page-banner h1{color:white!important;font-size:clamp(32px,3vw,44px);}
-.page-banner p{font-size:18px;color:#dcece0!important;}
+.page-banner{background:linear-gradient(118deg,#143c2e,#2b7652);color:#fff;padding:20px 26px;border-radius:18px;box-shadow:0 6px 18px #183a2612;}
+.page-banner h1{color:white!important;font-size:clamp(29px,2.6vw,36px);}
+.page-banner p{font-size:16px;color:#e4efe6!important;}
 .stat{min-height:126px;padding:22px 25px;border:1px solid #dce6db;border-radius:16px;box-shadow:0 4px 15px #193d2c08;}
 .stat-value{font-size:clamp(25px,2.3vw,36px);line-height:1.15;}
 .stat-label{font-size:15px;}
@@ -115,7 +119,23 @@ html,body {font-size:18px;}
 .small-footer{font-size:14px;}
 [data-testid="stPlotlyChart"]{background:#fff;border:1px solid #dfe7dc;border-radius:16px;padding:10px 14px;box-shadow:0 4px 15px #193d2c08;}
 [data-testid="stDataFrame"]{border-radius:12px;overflow:hidden;}
-@media(max-width:700px){.block-container{padding:1.2rem .8rem 1.4rem!important}.hero{min-height:300px;padding:28px 23px}.hero h1{font-size:36px}.hero p{font-size:15px}.page-banner{padding:18px}.page-banner h1{font-size:28px}.stat-value{font-size:23px}}
+.stat,.forecastcard,[data-testid="stVerticalBlockBorderWrapper"],[data-testid="stPlotlyChart"] {transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background-color .22s ease;}
+.stat:hover,.forecastcard:hover,[data-testid="stVerticalBlockBorderWrapper"]:hover,[data-testid="stPlotlyChart"]:hover {transform:translateY(-3px);border-color:#b8d1ba;box-shadow:0 10px 22px rgba(24,91,66,.10);}
+.stat:hover,[data-testid="stVerticalBlockBorderWrapper"]:hover {background-color:#fbfdf9;}
+.forecastcard:not(.lead):hover {background-color:#fbfdf9;}
+.forecastcard {margin-bottom:14px;}
+[data-testid="stCaptionContainer"] p {color:#4e6354!important;}
+@media(max-width:760px){
+  [data-testid="stAppViewContainer"] .main .block-container,.block-container{padding:12.3rem .85rem 1.4rem!important;}
+  .st-key-app_header{padding:.55rem .85rem;min-height:unset;}
+  .st-key-app_header [data-testid="stHorizontalBlock"]{flex-direction:column;align-items:stretch;gap:.25rem!important;}
+  .st-key-app_header [data-testid="stHorizontalBlock"] > div{width:100%!important;flex:1 1 auto!important;}
+  .st-key-main_nav [role=radiogroup]{justify-content:center;border-radius:16px;}
+  .st-key-main_nav [role=radiogroup] label{padding:7px 10px;font-size:14px;}
+  .hero{min-height:300px;padding:28px 23px}.hero h1{font-size:36px}.hero p{font-size:15px}
+  .page-banner{padding:17px 19px}.page-banner h1{font-size:28px}.stat-value{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.stat:hover,.forecastcard:hover,[data-testid="stVerticalBlockBorderWrapper"]:hover,[data-testid="stPlotlyChart"]:hover{transform:none!important;}}
 </style>
 """,unsafe_allow_html=True)
 
@@ -184,11 +204,10 @@ def plot_prices(veg,history_end,result=None,manual_prices=None):
 def show_home():
     photo_path=ROOT/"assets"/"hero.png"
     photo=base64.b64encode(photo_path.read_bytes()).decode() if photo_path.exists() else ""
-    bg=f"linear-gradient(90deg,rgba(10,43,29,.97) 0%,rgba(13,54,35,.88) 42%,rgba(14,52,34,.48) 100%),url('data:image/png;base64,{photo}')" if photo else "linear-gradient(120deg,#133e2e,#427955)"
+    bg=f"linear-gradient(90deg,rgba(10,43,29,.97) 0%,rgba(13,54,35,.88) 42%,rgba(14,52,34,.34) 100%),url('data:image/png;base64,{photo}')" if photo else "linear-gradient(120deg,#133e2e,#427955)"
     st.markdown(f'<section class="hero" style="background-image:{bg}"><div class="hero-inner">'
-        '<div class="hero-kicker">Sri Lanka · Agricultural price intelligence</div>'
         '<h1>Know the price.<br>Plan with confidence.</h1>'
-        '<p>Forecast vegetable retail prices and explore nearly a decade of Colombo District market data.</p></div></section>',unsafe_allow_html=True)
+        '<p>Explore Colombo District prices and four-period vegetable forecasts.</p></div></section>',unsafe_allow_html=True)
     st.markdown('<div class="hero-actions-gap"></div>',unsafe_allow_html=True)
     a,b,c=st.columns([1,1,2])
     a.button("Explore price forecasts",type="primary",on_click=nav_to,args=("Price forecast",),width="stretch")
@@ -464,18 +483,16 @@ def show_about():
         with st.container(border=True):
             st.subheader("Limitations")
             st.markdown("- Not live or individual-market prices.\n- Forecasts are estimates, not guaranteed prices.\n- The model relies on recent input price patterns, not weather or supply-chain forecasts.\n- Longer-horizon estimates are less reliable.\n- User-entered prices are scenarios and are not official data.")
-            st.subheader("Hero image")
-            st.write("Vegetable farm image supplied with the project assets.")
             st.caption("Academic demonstration; no affiliation with DCS.")
 
-brand,menu=st.columns([1,2.5],vertical_alignment="center")
-with brand:
-    st.button("🌱 AgriSense LK",key="brand_home",on_click=nav_to,args=("Home",),help="Go to the AgriSense LK homepage")
-    st.markdown('<div class="brand-sub-home">Vegetable price forecasting</div>',unsafe_allow_html=True)
-with menu:
-    if "page" not in st.session_state: st.session_state.page="Home"
-    with st.container(key="main_nav"):
-        st.radio("Navigation",["Home","Price forecast","Price insights","About"],horizontal=True,key="page",label_visibility="collapsed")
-st.markdown('<div class="navrule"></div>',unsafe_allow_html=True)
+with st.container(key="app_header"):
+    brand,menu=st.columns([1,2.5],vertical_alignment="center")
+    with brand:
+        st.button("🌱 AgriSense LK",key="brand_home",on_click=nav_to,args=("Home",),help="Go to the AgriSense LK homepage")
+        st.markdown('<div class="brand-sub-home">Vegetable price forecasting</div>',unsafe_allow_html=True)
+    with menu:
+        if "page" not in st.session_state: st.session_state.page="Home"
+        with st.container(key="main_nav"):
+            st.radio("Navigation",["Home","Price forecast","Price insights","About"],horizontal=True,key="page",label_visibility="collapsed")
 {"Home":show_home,"Price forecast":show_forecast,"Price insights":show_insights,"About":show_about}[st.session_state.page]()
 st.markdown('<div class="small-footer">AgriSense LK &nbsp; · &nbsp; Applied ML project &nbsp; · &nbsp; Data: Department of Census and Statistics, Sri Lanka</div>',unsafe_allow_html=True)

@@ -11,3 +11,6 @@ dataframeHeaderTextColor = "#163a2c"
 
 [server]
 headless = true
+
+[client]
+toolbarMode = "viewer"

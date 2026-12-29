@@ -1,0 +1,32 @@
+{
+    "project_name": "AgriSense LK",
+    "features": [
+        "vegetable_type",
+        "category",
+        "forecast_horizon",
+        "target_month",
+        "target_week",
+        "latest_price",
+        "lag_1",
+        "lag_2",
+        "lag_3",
+        "rolling_mean_4",
+        "rolling_std_4",
+        "price_change_pct"
+    ],
+    "categorical_features": [
+        "vegetable_type",
+        "category"
+    ],
+    "forecast_horizons": [
+        1,
+        2,
+        3,
+        4
+    ],
+    "latest_period": 479,
+    "latest_week": "2026-12-W3",
+    "area": "Colombo District",
+    "currency": "LKR",
+    "unit": "kg"
+}

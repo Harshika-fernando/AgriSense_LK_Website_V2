@@ -216,7 +216,6 @@ def show_home():
             st.write("Choose a vegetable, review its next four reporting-period estimates, and calculate an estimated purchase cost.")
             st.markdown('<div class="panelnote">Estimates use the latest published observations, not live shop prices.</div>',unsafe_allow_html=True)
             st.button("Start a forecast",on_click=nav_to,args=("Price forecast",),width="stretch",key="home_start")
-    st.caption("Hero image: vegetable farm image supplied with the project assets.")
 
 def show_forecast():
     banner("Price forecast","Estimate retail prices for the next four DCS reporting periods.")
